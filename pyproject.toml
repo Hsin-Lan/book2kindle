@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "book2kindle"
+version = "0.1.0"
+description = "Find a book on Z-Library and send it to your Kindle in one command"
+requires-python = ">=3.9"
+dependencies = [
+    "click>=8.0",
+    "zlibrary>=0.5",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+book2kindle = "book2kindle.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["book2kindle*"]
